@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "apimart": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/apimart/server.mjs"],
+      "env": {
+        "APIMART_API_KEY": "${APIMART_API_KEY:-}",
+        "APIMART_OUTPUT_DIR": "${APIMART_OUTPUT_DIR:-apimart-output}",
+        "NODE_USE_ENV_PROXY": "1",
+        "NODE_NO_WARNINGS": "1"
+      }
+    }
+  }
+}
