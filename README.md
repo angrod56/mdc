@@ -14,14 +14,25 @@ Servidor MCP (`mcp/apimart/server.mjs`, sin dependencias, Node 18+) para generar
 
 Los resultados se descargan en `apimart-output/` (ignorada por git).
 
-### Uso en tu computadora
+### Instalación en tu computadora (Claude Code, Warp y Antigravity)
 
-1. Crea una API key en https://apimart.ai/keys y expórtala antes de abrir Claude Code:
-   ```bash
-   export APIMART_API_KEY="sk-..."
-   ```
-2. Abre `claude` en la raíz de este repo y aprueba el servidor `apimart` de `.mcp.json` cuando te lo pregunte.
-3. Pide algo como «genera una imagen de…», o usa `/mcp-apimart`.
+Necesitas [Node.js](https://nodejs.org) 18 o superior y una API key de https://apimart.ai/keys.
+
+```bash
+git clone https://github.com/angrod56/mdc.git
+cd mdc
+node scripts/instalar-local.mjs
+```
+
+El instalador pide la key, la valida y:
+
+- **Antigravity:** añade `apimart` a `~/.gemini/antigravity/mcp_config.json` (guarda una copia `.bak`). Recarga los MCP servers en Antigravity.
+- **Claude Code:** registra `apimart` a nivel de usuario, así funciona en cualquier carpeta, también dentro de Warp.
+- **Agente de Warp:** genera `~/.apimart/warp-mcp.json`; pega su contenido en Warp → Settings → AI → MCP Servers → Add.
+
+Los archivos generados se guardan en `~/apimart-output`. No muevas la carpeta del repo después de instalar; si la mueves, vuelve a ejecutar el instalador.
+
+Para actualizar el servidor más adelante, usa `git pull` dentro de `mdc`.
 
 ### Uso en Claude Code en la nube
 
